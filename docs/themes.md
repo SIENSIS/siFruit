@@ -42,8 +42,10 @@ The themes in the repository are `themes/default` (standalone: all five layouts,
 partials, `css/theme.css` and the options listed below), `themes/tutorial-demo` (a child of
 `default`, the finished theme of the Tutorial module; see "Child themes").
 
-Caparrella's image options (D-65-01): `imageOverlay` ("Carousel image overlay": `none` shows the
-photos as they are, a slide with text keeping its section's overlay; `soft`, the default, only a
+Caparrella's image options (D-65-01): `imageOverlay` ("Carousel image overlay", for the carousel
+slides whose section's "Colour over the image" is "Theme default"; any other value of the
+section wins, D-66-01: `none` shows the
+photos as they are, a slide with text keeping the dark layer; `soft`, the default, only a
 light gradient where a slide has text, enough for AA contrast; `brand` the photos tinted with the
 school's blue) and `imageTint` ("Card image tint": `none`, the default, photos and logos in their
 colours; `brand` tinted until hovered). The public layout puts them on `<body>` as
