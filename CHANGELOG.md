@@ -11,6 +11,8 @@ manifest.
 
 ### From kpskeletor (sessions 59–67, owner's reviews of 2026-12-01 and 2026-12-03)
 
+- From kpskeletor (after session 67): "Check now" of Updates sets no time limit in the CLI (it
+  cut the PHPUnit run on CI); upstream `3b4e30b`.
 - From kpskeletor session 59: GitHub Actions test PHP 8.3 only; MariaDB and end-to-end jobs on
   `main` and by hand (D-59-01); upstream `15bdd43`.
 - From kpskeletor session 60: "⋯" row menus of short kpcrudy lists over the page, checkbox lists
