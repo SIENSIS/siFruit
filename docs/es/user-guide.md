@@ -24,7 +24,10 @@ documentación técnica para desarrolladores y administradores está en inglés 
     actividad, Mis sesiones, Mis tokens de API, Suscripción al calendario y **Cerrar sesión**;
   - la **campana**, en la barra superior: las últimas notificaciones.
 - **Idioma.** El back-office se muestra en el idioma de tu perfil (catalán, castellano o inglés).
-  Los rótulos que cita esta guía son los castellanos.
+  Los rótulos que cita esta guía son los castellanos. En la pantalla de inicio de sesión puedes
+  elegir el idioma con el selector de la cabecera; si tu perfil no tiene ninguno elegido, el
+  back-office mantiene el que elegiste allí. Si no eliges ninguno, se usa el idioma por defecto del
+  sitio (no el del navegador).
 
 ## Iniciar sesión
 
@@ -37,6 +40,12 @@ barra dice **Administración** (o **Mi cuenta** si no tienes ninguna pantalla de
 - El botón del ojo junto a cada campo de contraseña muestra lo que has escrito (**Mostrar la
   contraseña**) y lo vuelve a ocultar; la contraseña siempre vuelve a quedar oculta al enviar el
   formulario.
+- Donde eliges una contraseña **nueva** (el cambio de contraseña del perfil, el formulario de
+  restablecimiento, un usuario nuevo o el instalador), una barra bajo el campo muestra si es segura
+  mientras escribes (**Seguridad: muy débil** … **muy fuerte**), con un consejo («Evita las
+  contraseñas habituales…», «Añade más palabras o caracteres.») y la longitud mínima, marcada al
+  alcanzarla. Es solo una guía: deciden las reglas del servidor (una frase larga de varias palabras
+  es a la vez segura y fácil de recordar).
 
 - **Recuérdame en este dispositivo** (si aparece) mantiene la sesión abierta en ese navegador
   durante unos días (14 por defecto). No lo uses en ordenadores compartidos.
@@ -66,6 +75,14 @@ escribe tu correo y pulsa **Enviar el enlace**. El correo lleva un enlace de un 
 elegir una **Contraseña nueva** (escríbela dos veces y pulsa **Guardar la contraseña**). Por
 privacidad, la página siempre dice que se ha enviado el correo «si existe una cuenta con esta
 dirección»: mira también la carpeta de correo no deseado.
+
+### La primera contraseña (invitación)
+
+Cuando un administrador te crea la cuenta sin contraseña, recibes un correo «Tu cuenta en …» con
+el enlace **Elegir mi contraseña**. Se abre un formulario con tu dirección: escribe dos veces una
+contraseña nueva (la barra bajo el campo muestra si es segura) y pulsa **Guardar la contraseña**;
+después entra. El enlace funciona una sola vez y caduca a los pocos días (7 por defecto); si ha
+caducado, pide a un administrador que te envíe uno nuevo.
 
 ### Bloqueo y caducidad de la sesión
 
@@ -338,10 +355,16 @@ también con palabras al lado.
 
 Barra lateral › **Páginas** (`/backend/pages`): las páginas de la web pública.
 
-- El formulario tiene una pestaña por idioma (el catalán es obligatorio): **Título**, **Alias**
-  (la parte de la dirección; si está vacío se crea a partir del título), **Resumen**, **Texto**,
-  los campos para los buscadores (**Metatítulo**, **Metadescripción**) y la **Imagen destacada**.
-  Los textos sin traducir se muestran en catalán.
+- **Todas las páginas se hacen con secciones**: una página solo de texto es una página con una
+  sección **Texto**. **Añadir** pide el título, la página padre y la visibilidad, y abre el
+  formulario de la primera sección Texto.
+- Editar una página tiene tres pestañas: **Contenido** (sus secciones, más abajo), **Página** y
+  **Revisiones**. **Página** tiene una pestaña por idioma (el catalán es obligatorio): **Título**,
+  **Alias** (la parte de la dirección; si está vacío se crea a partir del título), **Resumen** y
+  los campos para los buscadores (**Metatítulo**, **Metadescripción**); después **Muestra el
+  título arriba** (el título, el resumen y la imagen destacada antes de las secciones; desactivadlo
+  si la página empieza con un banner o un carrusel) y la **Imagen destacada**. Los textos sin
+  traducir se muestran en catalán.
 - **Página padre** coloca la página dentro de una sección: su dirección empieza por la del padre.
 - **Visibilidad**: **Pública**, **Usuarios identificados** o **Grupos** (solo los miembros de los
   grupos elegidos).
@@ -355,20 +378,20 @@ Publicar suele requerir un permiso específico; quien no puede publicar guarda b
 
 ### Páginas hechas con secciones
 
-Una página puede mostrar su texto (**Disposición: Artículo**) o hacerse con **secciones**
-(**Disposición: Secciones**): banners, enlaces rápidos, tarjetas, imagen y texto, llamadas a la
-acción y bloques de texto, una debajo de otra, a toda la anchura de la web. No hace falta código.
+Cada página es una lista de **secciones**: banners, enlaces rápidos, tarjetas, imagen y texto,
+llamadas a la acción, bloques de texto, subpáginas…, una debajo de otra, a toda la anchura de la
+web. No hace falta código. Las páginas que antes eran solo texto se han convertido en una página
+con una sección Texto.
 
-1. En la lista de páginas, abrid el menú de la fila › **Secciones**.
-2. Si el aviso dice que la página muestra su texto, pulsad **Usar secciones** (el texto se
-   conserva).
-3. **Añadir una sección**, elegid el tipo en la galería, rellenad el formulario y **Guardar**. Con
+1. En la lista de páginas, abrid el menú de la fila › **Contenido** (o la pestaña **Contenido**
+   de una página).
+2. **Añadir una sección**, elegid el tipo en la galería, rellenad el formulario y **Guardar**. Con
    los botones de idioma de arriba del formulario escribid los textos de cada idioma; las imágenes
    necesitan un **texto alternativo** (qué muestra la imagen) si no las marcáis como **decorativas**.
-4. Cambiad el orden arrastrando una sección por el asa (o enfocad el asa y usad las flechas arriba
+3. Cambiad el orden arrastrando una sección por el asa (o enfocad el asa y usad las flechas arriba
    y abajo) y pulsad **Guardar el orden**. **Ocultar** conserva una sección sin mostrarla;
    **Duplicar** y **Eliminar** hacen lo que dicen.
-5. **Previsualizar** muestra la página tal como es ahora. Cada cambio queda en las **Revisiones**
+4. **Previsualizar** muestra la página tal como es ahora. Cada cambio queda en las **Revisiones**
    de la página, y restaurar una revisión recupera sus secciones.
 
 #### Más tipos de sección
@@ -384,7 +407,10 @@ acción y bloques de texto, una debajo de otra, a toda la anchura de la web. No 
   mosaico; al hacer clic, la imagen se abre grande. Las imágenes del disco público las ve todo el
   mundo; las de una carpeta privada, solo las personas identificadas que pueden ver esa carpeta.
 - **Carrusel**: diapositivas con imagen, título, texto y botón. No se mueve solo si no activáis
-  **Gira sola** (entonces los visitantes lo pueden detener).
+  **Gira sola** (entonces los visitantes lo pueden detener). **Color sobre la imagen** pone una
+  capa sobre las fotos: **Según el tema** (lo que elige el tema del sitio), **Ninguno** (las fotos
+  tal cual), oscuro, color principal o claro. A todo el ancho el carrusel ocupa toda la sección,
+  y por eso **Fondo** solo se ofrece cuando el ancho no es todo el ancho.
 - **Testimonios** (citas con foto, nombre y cargo) y **Logotipos** (cada logotipo necesita su
   texto alternativo, el nombre de la entidad).
 - **Contenido incrustado**: un vídeo, una visita virtual o un mapa de otro sitio. Solo se aceptan
@@ -614,6 +640,34 @@ Barra lateral › **Tareas** (`/backend/tutorial`), cuando el módulo está acti
 - **Proyectos** y **Solicitudes** (las que llegan del formulario público; **Aceptar** crea una
   tarea y **Rechazar** cierra la solicitud), con los permisos.
 - El widget del panel **Mis tareas pendientes** muestra las tuyas.
+
+## Usuarios (administradores)
+
+Configuración › Usuarios muestra las cuentas. Además de añadirlas una a una:
+
+- **Importar usuarios** (botón sobre la lista; hay que confirmar la contraseña): descarga la
+  **plantilla**, rellénala con una hoja de cálculo y guárdala como CSV (UTF-8). Solo `email` es
+  obligatoria; `groups` admite nombres de grupo separados por `|`; con `password` el usuario puede
+  entrar enseguida (y deberá cambiarla en el primer acceso si `must_change` no es `0`); sin ella,
+  recibe un enlace de invitación por correo. **Comprobar el archivo** muestra cada fila como
+  *Crear*, *Omitir* (la cuenta ya existe) o *Error* con el motivo; no se guarda nada hasta que
+  pulsas **Crear N cuenta(s)**. Solo puedes dar los grupos que podrías dar a mano.
+- **Acciones sobre la selección:** marca usuarios en la lista y elige **Bloquear**,
+  **Desbloquear**, **Desactivar**, **Activar**, **Obligar a cambiar la contraseña**, **Cerrar la
+  sesión en todas partes**, **Reenviar la invitación** o **Cambiar los grupos…** (añadir a un grupo
+  o quitar de él, tras confirmar la contraseña). Cada cuenta se comprueba como si lo hicieras una a
+  una: tu cuenta, las cuentas más fuertes que la tuya y el último superadministrador activo quedan
+  fuera, y el mensaje dice cuántas se han hecho y cuáles se han rechazado y por qué.
+
+### Permisos de un grupo
+
+Configuración › Usuarios y acceso › **Permisos** muestra los grupos de uno en uno: elígelo en las
+pestañas de arriba (o en la lista cuando hay muchos grupos). Marca lo que puede hacer el grupo,
+recurso a recurso (**Todo**, u operaciones sueltas; **Lectura** y **Nada** son atajos), y pulsa
+**Guardar los permisos de …**. Escribe en **Buscar** para encontrar un módulo, un recurso o un
+permiso, y activa **Mostrar solo los concedidos** para ver lo que el grupo ya tiene. Si cambias de
+grupo con cambios sin guardar, el navegador te lo pregunta antes. **Comparar todos los grupos**
+muestra todos los grupos uno al lado del otro, solo de lectura.
 
 ## Información del sistema (administradores)
 

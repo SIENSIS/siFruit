@@ -42,6 +42,7 @@ reusable blocks in `page_block_sections`, `page_block_section_translations`; ser
 | `events.list` | Events | the next N public events as a list or cards | |
 | `files.gallery` | Files | the images of a shared folder, grid or masonry, lightbox | `files/gallery`; [`files.md`](files.md), "Galleries in pages" |
 | `pages.block` | Pages | a **reusable block** chosen from a list (session 47, D-47-01); replaced by the block's own sections when the page is shown | not offered inside a block |
+| `pages.subpages` | Pages | the child pages of the page shown that the visitor may read, with their summaries, as a list or cards; nothing outside a page (D-67-01, replaces the `sidebar` template) | session 67 |
 | `contact.form` | Contact | the contact form; may offer only some recipients (none = every active one) | session 48; posts to `contact` with every spam layer ([`contact.md`](contact.md)); the signed token carries the recipients offered and the page's path |
 
 Types that show data of their module (news, events, files) override `render()` and show exactly
@@ -123,6 +124,9 @@ refused with the field's message (`SectionValidationException`), and unknown fie
 - **Options read when needed**: `SelectField::optionsFrom(fn (): array => …)` (and `ChoicesField`)
   reads its options once, when they are first needed: e.g. a module's categories. Their labels
   are names, not language keys. A stored key that is no longer offered is left out when shown.
+- **Choices** are a `fieldset` whose `legend` is followed directly by the options (Bootstrap floats
+  the legend and only clears the element after it; D-60-02): a field view that adds hidden inputs
+  puts them after the options.
 - **Booleans** are off by default; `BooleanField::default(true)` ticks a new section's box (and is
   the value of sections saved before the field existed).
 - **Images** that always need their alternative text (a logo): `ImageField::withoutDecorative()`.
@@ -174,7 +178,17 @@ view `Modules\Core\Views\sections\heading` (heading `<h2>` and introduction).
 Every section has, from fixed lists (never CSS): `style` (the type's `styles()`), `background`
 (`none`, `light`, `dark`, `primary`, `image` + `background_image`; a type can offer fewer with
 `backgrounds()`), `spacing` (`s`, `m`, `l`), `width` (`contained`, `full`) and `anchor` (a slug,
-the section's id); `hidden` is a column. `defaultOptions()` sets a type's defaults.
+the section's id); `hidden` is a column. `defaultOptions()` sets a type's defaults. A type whose
+content covers the whole section at full width returns `true` from `coversSection()` (the
+carousel): the form then hides "Background" while "Width" is "Full width", because it could not
+be seen (the stored value is kept; D-66-01).
+
+**Colour over the image** (`overlay` of `pages.hero` and `pages.carousel`, D-66-01): `theme`
+("Theme default", the default; a stored value no longer offered reads as `theme`), `none` (the
+photo as it is; text keeps a minimum shade under it for AA contrast), `dark`, `primary`,
+`light`. The view prints `kp-overlay-<value>` on the hero or on every slide, with and without
+text, and themes style each class; `theme` is the theme's own choice (the default theme: the
+dark layer; Caparrella: its option `imageOverlay`).
 
 ## Rendering
 

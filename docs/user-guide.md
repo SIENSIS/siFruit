@@ -24,7 +24,10 @@ your activity and personal API tokens. Developers and administrators: see the ot
     sessions, My API tokens, Calendar subscription and **Log out**;
   - the **bell** at the top: your latest notifications.
 - **Language.** The back office is shown in the language of your profile (Catalan, Spanish or
-  English). The labels quoted in this guide are the English ones.
+  English). The labels quoted in this guide are the English ones. On the sign-in screen you can
+  choose the language with the switch in the header; when your profile has none chosen, the back
+  office keeps the one you chose there. Without a choice the site's default language is used (not
+  the browser's).
 
 ## Signing in
 
@@ -36,6 +39,11 @@ menu bar reads **Administration** (or **My account** when you have no back-offic
 
 - The eye button next to every password field shows what you typed (**Show the password**) and
   hides it again; the password is always hidden again when the form is sent.
+- Where you choose a **new** password (your profile's password change, the reset form, a new user
+  or the installer) a bar under the field shows how strong it is while you type (**Strength: very
+  weak** … **very strong**), with one tip ("Avoid common passwords…", "Add more words or
+  characters.") and the minimum length, ticked once reached. It is only a guide: the server's rules
+  decide (a long phrase of several words is both strong and easy to remember).
 
 - **Remember me on this device** (when offered) keeps you signed in on that browser for a
   limited number of days (14 by default). Do not use it on shared computers.
@@ -64,6 +72,14 @@ Press **Forgot your password?** on the login page (`/reset-password`), type your
 and press **Send the link**. The email contains a single-use link to choose a **New password**
 (type it twice and press **Save the password**). For privacy, the page always says that an email
 was sent "if an account exists for this address": check your spam folder too.
+
+### Your first password (invitation)
+
+When an administrator creates your account without a password, you receive an email "Your account
+on …" with the link **Choose my password**. It opens a form with your email address: type a new
+password twice (the bar under the field shows how strong it is) and press **Save the password**,
+then log in. The link works once and expires after a few days (7 by default); if it has expired,
+ask an administrator to send a new one.
 
 ### Session lock and expiry
 
@@ -321,10 +337,16 @@ means something ("open", "closed"), write it in words next to it too.
 
 Sidebar › **Pages** (`/backend/pages`): the pages of the public website.
 
-- The form has one tab per language of the site (the site's default language is required): **Title**, **Slug** (part of the
-  address; made from the title when empty), **Summary**, **Text**, the search-engine fields
-  (**Meta title**, **Meta description**) and the featured image. Untranslated texts fall back to
-  the site's default language.
+- **Every page is built from sections**: a page with only text is a page with one **Text**
+  section. **Add** asks for the title, the parent page and the visibility, and opens the form of
+  its first Text section.
+- Editing a page has three tabs: **Content** (its sections, below), **Page** and **Revisions**.
+  **Page** has one tab per language of the site (the site's default language is required):
+  **Title**, **Slug** (part of the address; made from the title when empty), **Summary** and the
+  search-engine fields (**Meta title**, **Meta description**); then **Show the title at the top**
+  (the title, summary and featured image above the sections; turn it off when the page starts
+  with a banner or a carousel) and the **Featured image**. Untranslated texts fall back to the
+  site's default language.
 - **Parent page** places the page in a section: its address starts with the parent's.
 - **Visibility**: **Public**, **Signed-in users**, or **Groups** (only the members of the chosen
   groups).
@@ -338,19 +360,18 @@ Publishing usually needs a specific permission; an editor who cannot publish sav
 
 ### Pages built from sections
 
-A page can show its text (**Layout: Article**) or be built from **sections** (**Layout:
-Sections**): banners, quick links, cards, image and text, calls to action and text blocks, one
-under the other, over the whole width of the site. No code is needed.
+Every page is a list of **sections**: banners, quick links, cards, image and text, calls to
+action, text blocks, subpages…, one under the other, over the whole width of the site. No code is
+needed. Pages written before as plain text were turned into a page with one Text section.
 
-1. In the list of pages, open the row menu › **Sections**.
-2. If the notice says the page shows its text, press **Use sections** (the text is kept).
-3. **Add a section**, choose a kind in the gallery, fill in its form and **Save**. Use the
+1. In the list of pages, open the row menu › **Content** (or the **Content** tab of a page).
+2. **Add a section**, choose a kind in the gallery, fill in its form and **Save**. Use the
    language buttons at the top of the form to write the texts in each language; images need an
    **alternative text** (what the image shows) unless you mark them **decorative**.
-4. Change the order by dragging a section by its handle (or focus the handle and use the up and
+3. Change the order by dragging a section by its handle (or focus the handle and use the up and
    down arrows) and press **Save the order**. **Hide** keeps a section without showing it;
    **Duplicate** and **Delete** do what they say.
-5. **Preview** shows the page as it is now. Every change is kept in the page's **Revisions**,
+4. **Preview** shows the page as it is now. Every change is kept in the page's **Revisions**,
    and restoring a revision brings its sections back.
 
 #### More kinds of section
@@ -365,7 +386,10 @@ under the other, over the whole width of the site. No code is needed.
   opens the image large. Images of the public disk are seen by everyone; those of a private folder
   only by signed-in people allowed to see that folder.
 - **Carousel**: slides with an image, a title, a text and a button. It does not move by itself
-  unless you turn on **Rotate by itself** (visitors can then pause it).
+  unless you turn on **Rotate by itself** (visitors can then pause it). **Colour over the
+  image** puts a layer over the photos: **Theme default** (what the site's theme chooses),
+  **None** (the photos as they are), dark, main colour or light. At full width the carousel
+  covers its section, so **Background** is only offered when the width is not full.
 - **Testimonials** (quotes with a photo, name and role) and **Logos** (each logo needs its
   alternative text, the name of the organisation).
 - **Embedded content**: a video, a virtual tour or a map of another site. Only sites an
@@ -579,6 +603,33 @@ Sidebar › **To-do tasks** (`/backend/tutorial`), when the module is enabled.
 - **Projects** and **Requests** (requests sent from the public form; **Accept** creates a to-do
   task, **Reject** closes the request), with the permissions.
 - The dashboard widget **My pending to-do tasks** lists yours.
+
+## Users (administrators)
+
+Settings › Users lists the accounts. Besides adding them one by one:
+
+- **Import users** (button above the list; you must confirm your password): download the **template**,
+  fill it in with a spreadsheet and save it as CSV (UTF-8). Only `email` is required; `groups`
+  takes group names separated by `|`; with a `password` the user can log in at once (and must
+  change it at the first login unless `must_change` is `0`); without one the user receives an
+  invitation link by email. **Check the file** shows every row as *Create*, *Skip* (the account
+  exists) or *Error* with the reason; nothing is saved until you press **Create N account(s)**.
+  You can only give groups you could give by hand.
+- **Actions on the selection:** tick users in the list and choose **Ban**, **Unban**,
+  **Deactivate**, **Activate**, **Force a password change**, **Sign out everywhere**, **Resend
+  invitation** or **Change groups…** (add to or remove from a group, after confirming your
+  password). Each account is checked as if you did it one by one: your own account, accounts
+  stronger than yours and the last active superadmin are left out, and the message says how many
+  were done and which were refused, and why.
+
+### Permissions of a group
+
+Settings › Users and access › **Permissions** shows one group at a time: choose it in the tabs at
+the top (or in the list when there are many groups). Tick what the group may do, resource by
+resource (**All**, or single operations; **Read** and **None** are shortcuts), and press **Save the
+permissions of …**. Type in **Search** to find a module, resource or permission, and turn on
+**Show only granted** to see what the group already has. If you change group with unsaved changes,
+the browser asks first. **Compare all groups** shows every group side by side, read-only.
 
 ## System information (administrators)
 

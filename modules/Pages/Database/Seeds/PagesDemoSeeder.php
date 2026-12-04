@@ -12,6 +12,7 @@ use Modules\Core\Sections\SectionData;
 use Modules\Core\Security\HtmlSanitizer;
 use Modules\Core\Storage\Storage;
 use Modules\Core\Storage\UploadRules;
+use Modules\Pages\Services\ArticleConverter;
 use Modules\Pages\Services\BlockRevisions;
 use Modules\Pages\Services\PageSections;
 use Modules\Pages\Services\Revisions;
@@ -227,7 +228,7 @@ final class PagesDemoSeeder extends DemoSeeder
 
         $gallery = db_connect()->tableExists('folders') && db_connect()->table('folders')->where('disk', 'public')->where('path', 'shared/Imatges web')->countAllResults() > 0;
         $more    = [
-            new SectionData('pages.carousel', ['slides' => $slides, 'overlay' => 'dark', 'height' => 'm', 'button_style' => 'light', 'rotate' => false, 'interval' => 8], $tr(['label' => 'Novetats', 'slides' => $slidesCa], ['label' => 'Novedades', 'slides' => $slidesEs], ['label' => 'News', 'slides' => $slidesEn]), $opts(['background' => 'dark', 'spacing' => 's', 'width' => 'full'])),
+            new SectionData('pages.carousel', ['slides' => $slides, 'overlay' => 'theme', 'height' => 'm', 'button_style' => 'light', 'rotate' => false, 'interval' => 8], $tr(['label' => 'Novetats', 'slides' => $slidesCa], ['label' => 'Novedades', 'slides' => $slidesEs], ['label' => 'News', 'slides' => $slidesEn]), $opts(['background' => 'dark', 'spacing' => 's', 'width' => 'full'])),
             new SectionData('pages.testimonials', ['items' => $people, 'columns' => '3'], $tr(['heading' => 'Què en diuen', 'intro' => '', 'items' => $peopleCa], ['heading' => 'Qué dicen', 'intro' => '', 'items' => $peopleEs], ['heading' => 'What they say', 'intro' => '', 'items' => $peopleEn]), $opts(['background' => 'dark', 'spacing' => 'l'])),
             new SectionData('pages.logos', ['logos' => $logos, 'grayscale' => true], $tr(['heading' => 'Hi col·laboren', 'intro' => '', 'logos' => $logosCa], ['heading' => 'Colaboran', 'intro' => '', 'logos' => $logosCa], ['heading' => 'Partners', 'intro' => '', 'logos' => $logosCa]), $opts([])),
         ];
@@ -530,6 +531,19 @@ final class PagesDemoSeeder extends DemoSeeder
 
             if (is_array($row)) {
                 $demo->insert('page_groups', ['page_id' => $id, 'group_id' => (int) $row['id']]);
+            }
+        }
+
+        // Every page is built from sections (D-67-01): a text page becomes a Text section.
+        if (($page['layout'] ?? 'article') !== 'sections') {
+            (new ArticleConverter())->convert($id);
+
+            foreach (db_connect()->table('page_sections')->select('id')->where('page_id', $id)->get()->getResultArray() as $section) {
+                $demo->record('page_sections', (int) $section['id']);
+
+                foreach (db_connect()->table('page_section_translations')->select('id')->where('section_id', (int) $section['id'])->get()->getResultArray() as $text) {
+                    $demo->record('page_section_translations', (int) $text['id']);
+                }
             }
         }
 

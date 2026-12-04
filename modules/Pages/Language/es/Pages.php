@@ -40,10 +40,12 @@ return [
         'author_id'        => 'Autor',
         'created_at'       => 'Creada',
         'layout'           => 'Disposición',
+        'show_title'       => 'Muestra el título arriba',
         'sections'         => 'Secciones',
         'updated_at'       => 'Actualizada',
     ],
     'help' => [
+        'showTitle'     => 'El título, el resumen y la imagen destacada se muestran arriba de la página, antes de las secciones. Desactivadlo si la página empieza con un banner o un carrusel que ya hace de cabecera.',
         'layout'        => 'Artículo: la página muestra su texto. Secciones: la página se hace con el editor de secciones (banners, enlaces, tarjetas…). El otro contenido se conserva.',
         'slug'          => 'Parte de la dirección en este idioma: minúsculas, cifras y guiones. Vacío: se crea a partir del título. Único entre las páginas con el mismo padre.',
         'parent'        => 'La página de la que cuelga; su dirección empieza por la del padre.',
@@ -98,6 +100,12 @@ return [
     'duplicate'         => 'Duplicar',
     'duplicateConfirm'  => '¿Hacer una copia en borrador de esta página?',
     'duplicatedOk'      => 'Se ha creado la copia como borrador.',
+    'createdOk'         => 'Se ha creado la página. Escribid su texto (o elegid otra sección en «Contenido»).',
+    'tabs'              => [
+        'label'   => 'Edición de la página',
+        'content' => 'Contenido',
+        'page'    => 'Página',
+    ],
     'copyOf'            => '{0} (copia)',
     'copySlug'          => 'copia',
     'homeBadge'         => 'Inicio',
@@ -212,6 +220,7 @@ return [
         'media_text'   => ['label' => 'Imagen y texto', 'description' => 'Una imagen a un lado y un título, texto y botón al otro.'],
         'cta'          => ['label' => 'Llamada a la acción', 'description' => 'Una franja de color con un título, un texto y un botón.'],
         'text'         => ['label' => 'Texto', 'description' => 'Texto enriquecido con un título opcional.'],
+        'subpages'     => ['label' => 'Subpáginas', 'description' => 'La lista de las páginas hijas de esta que el visitante puede leer, con el resumen.'],
         'fields'       => [
             'block' => 'Bloque',
             'testimonials' => 'Testimonios',
@@ -252,15 +261,19 @@ return [
             'columns'         => 'Columnas',
             'imageSide'       => 'Lado de la imagen',
             'column'          => 'Anchura del texto',
+            'subpagesStyle'   => 'Presentación',
         ],
         'help'         => [
             'carouselLabel' => 'Lo leen los lectores de pantalla, p. ej. «Novedades del centro».',
+            'overlay'       => '«Según el tema» usa la capa que elige el tema del sitio (en el tema Caparrella, la opción «Capa sobre las imágenes del carrusel»). «Ninguno» muestra la foto tal cual; si la diapositiva tiene texto, se mantiene una sombra suave bajo el texto para que se lea.',
             'rotate' => 'Desactivado por defecto. Si lo activa se muestra un botón de pausa, se detiene al pasar por encima o enfocarla y nunca gira si el visitante ha pedido menos movimiento.',
             'heroBackground' => 'Opcional. Un color de la paleta la cubre para que el texto se pueda leer.',
             'sideImage'      => 'Opcional, p. ej. una foto recortada (PNG o WebP con transparencia).',
             'linkImage'      => 'Opcional: una ilustración que se muestra en lugar del icono. Marcadla como decorativa: la etiqueta ya da nombre al enlace.',
         ],
         'overlays'     => [
+            'theme'   => 'Según el tema',
+            'none'    => 'Ninguno (la foto tal cual)',
             'dark'    => 'Oscuro',
             'primary' => 'Color principal',
             'light'   => 'Claro',
@@ -291,6 +304,10 @@ return [
         'columnsWidth' => [
             'narrow' => 'Columna de lectura',
             'wide'   => 'Toda la anchura',
+        ],
+        'subpagesStyles' => [
+            'list'  => 'Lista',
+            'cards' => 'Tarjetas',
         ],
         'buttons'      => [
             'primary'        => 'Color principal',

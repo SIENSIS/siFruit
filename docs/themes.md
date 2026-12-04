@@ -29,7 +29,7 @@ themes/corporate/
 | `$layouts` | Layouts the theme provides itself (`backend`, `public`, `auth`, `blank`, `print`); the chain must provide all five |
 | `$regions` | Regions per layout (`['public' => ['header', 'sidebar', 'footer', 'home']]`) |
 | `$menuLocations` | Menu locations the layouts print (`primary`, `footer`, `social` → label key) |
-| `$pageTemplates` | Templates of content pages (Pages module): key → label key; inherited and extended by child themes (`theme()->pageTemplates()`). The view of a template is `Modules\Pages\Views\templates\<key>`; override or add one in `Views/overrides/Pages/templates/<key>.php` (D-20-01, `docs/pages.md`). The default theme offers `default`, `wide`, `sidebar` |
+| `$pageTemplates` | Templates of content pages (Pages module): key → label key; inherited and extended by child themes (`theme()->pageTemplates()`). The view of a template is `Modules\Pages\Views\templates\<key>`; override or add one in `Views/overrides/Pages/templates/<key>.php` (D-20-01, `docs/pages.md`). The default theme offers `default`, `wide`, `sidebar`. **Deprecated (D-67-01):** every page is built from sections, so Pages no longer offers or uses them (only a page still in the old `article` layout would); the key stays valid and will be removed in a future major version |
 | `$styles`, `$scripts` | Assets loaded after the parent's: paths under `Assets/`, or `vendor:<path>` under `public/assets/vendor/` |
 | `$options` | Options declared like settings (type, default, label, help, options) plus `css` for colour options |
 
@@ -41,6 +41,18 @@ themes' assets; any error stops the sync.
 The themes in the repository are `themes/default` (standalone: all five layouts, the
 partials, `css/theme.css` and the options listed below), `themes/tutorial-demo` (a child of
 `default`, the finished theme of the Tutorial module; see "Child themes").
+
+Caparrella's image options (D-65-01): `imageOverlay` ("Carousel image overlay", for the carousel
+slides whose section's "Colour over the image" is "Theme default"; any other value of the
+section wins, D-66-01: `none` shows the
+photos as they are, a slide with text keeping the dark layer; `soft`, the default, only a
+light gradient where a slide has text, enough for AA contrast; `brand` the photos tinted with the
+school's blue) and `imageTint` ("Card image tint": `none`, the default, photos and logos in their
+colours; `brand` tinted until hovered). The public layout puts them on `<body>` as
+`cap-overlay-<value>` and `cap-tint-<value>`; `css/theme.css` styles them. The theme's palette
+comes from the logo (`--cap-blue`, `--cap-violet`, `--cap-green`/`--cap-green-text`,
+`--cap-amber`/`--cap-amber-text` and the tints `--cap-*-soft`, with dark-mode variants): the
+plain colours are for decoration, the `-text` ones for text (AA on white and on the tints).
 
 ## Layouts
 
@@ -225,7 +237,7 @@ screens; none: the logo; D-56-02) — these four are `image` options, uploaded i
 with a file input (`docs/settings.md`); a theme gives them defaults with paths under `public/` —
 `primaryColor`,
 `primaryColorDark`, `defaultMode` (auto, light, dark), `forceMode` (empty, light, dark: forces a
-mode and hides the switch), `modeSwitch` (show the light/dark switch), `languageSwitch` (show the public language switch, `docs/i18n.md`), `sidebarColor`, `font`
+mode and hides the switch), `modeSwitch` (show the light/dark switch), `languageSwitch` (show the language switch of the public header and of the sign-in screens, `docs/i18n.md`), `sidebarColor`, `font`
 (system, serif, mono), `footerText`, `cookieNotice`, `showAccountLink` (the account link of the
 public navbar, below), `showSearch` (the site search box of the public navbar, partial
 `partials/search_box`, on by default; inside the collapsed menu at phone width, an icon link to

@@ -25,7 +25,10 @@ l'API. La documentació tècnica per a desenvolupadors i administradors és en a
     sessió**;
   - la **campaneta**, a la barra superior: les darreres notificacions.
 - **Idioma.** El back-office es mostra en l'idioma del teu perfil (català, castellà o anglès). Els
-  rètols que cita aquesta guia són els catalans.
+  rètols que cita aquesta guia són els catalans. A la pantalla d'inici de sessió pots triar
+  l'idioma amb el selector de la capçalera; si el perfil no en té cap de triat, el back-office
+  manté el que hi has triat. Si no en tries cap, s'usa l'idioma per defecte del lloc (no el del
+  navegador).
 
 ## Iniciar la sessió
 
@@ -38,6 +41,12 @@ barra diu **Administració** (o **El meu compte** si no tens cap pantalla de l'a
 - El botó de l'ull al costat de cada camp de contrasenya mostra el que has escrit (**Mostra la
   contrasenya**) i el torna a amagar; la contrasenya sempre torna a quedar amagada en enviar el
   formulari.
+- On tries una contrasenya **nova** (el canvi de contrasenya del perfil, el formulari de
+  restabliment, un usuari nou o l'instal·lador), una barra sota el camp mostra si és segura mentre
+  escrius (**Seguretat: molt feble** … **molt forta**), amb un consell («Evita les contrasenyes
+  habituals…», «Afegeix-hi més paraules o caràcters.») i la llargada mínima, marcada quan s'arriba.
+  És només una guia: les regles del servidor són les que decideixen (una frase llarga de diverses
+  paraules és alhora segura i fàcil de recordar).
 
 - **Recorda'm en aquest dispositiu** (si apareix) manté la sessió oberta en aquest navegador durant
   uns quants dies (14 per defecte). No ho facis servir en ordinadors compartits.
@@ -68,6 +77,14 @@ la teva adreça i prem **Envia l'enllaç**. El correu porta un enllaç d'un sol 
 **Contrasenya nova** (escriu-la dues vegades i prem **Desa la contrasenya**). Per privadesa, la
 pàgina sempre diu que s'ha enviat el correu «si hi ha un compte amb aquesta adreça»: mira
 també la carpeta de correu brossa.
+
+### La primera contrasenya (invitació)
+
+Quan un administrador et crea el compte sense contrasenya, reps un correu «El teu compte a …» amb
+l'enllaç **Tria la meva contrasenya**. S'obre un formulari amb la teva adreça: escriu dues vegades
+una contrasenya nova (la barra sota el camp mostra si és segura) i prem **Desa la contrasenya**;
+després entra. L'enllaç funciona una sola vegada i caduca al cap d'uns dies (7 per defecte); si ha
+caducat, demana a un administrador que te n'enviï un de nou.
 
 ### Bloqueig i caducitat de la sessió
 
@@ -341,10 +358,15 @@ paraules al costat.
 
 Barra lateral › **Pàgines** (`/backend/pages`): les pàgines del web públic.
 
-- El formulari té una pestanya per idioma (el català és obligatori): **Títol**, **Àlies** (la part
-  de l'adreça; si és buit es fa a partir del títol), **Resum**, **Text**, els camps per als
-  cercadors (**Metatítol**, **Metadescripció**) i la **Imatge destacada**. Els textos sense traduir
-  es mostren en català.
+- **Totes les pàgines es fan amb seccions**: una pàgina només de text és una pàgina amb una
+  secció **Text**. **Afegeix** demana el títol, la pàgina pare i la visibilitat, i obre el
+  formulari de la primera secció Text.
+- Editar una pàgina té tres pestanyes: **Contingut** (les seccions, més avall), **Pàgina** i
+  **Revisions**. **Pàgina** té una pestanya per idioma (el català és obligatori): **Títol**,
+  **Àlies** (la part de l'adreça; si és buit es fa a partir del títol), **Resum** i els camps per
+  als cercadors (**Metatítol**, **Metadescripció**); després **Mostra el títol a dalt** (el títol,
+  el resum i la imatge destacada abans de les seccions; desactiveu-ho si la pàgina comença amb un
+  bàner o un carrusel) i la **Imatge destacada**. Els textos sense traduir es mostren en català.
 - **Pàgina pare** col·loca la pàgina dins d'una secció: la seva adreça comença amb la del pare.
 - **Visibilitat**: **Pública**, **Usuaris identificats** o **Grups** (només els membres dels
   grups triats).
@@ -358,20 +380,20 @@ Publicar sol requerir un permís específic; qui no pot publicar desa esborranys
 
 ### Pàgines fetes amb seccions
 
-Una pàgina pot mostrar el seu text (**Disposició: Article**) o fer-se amb **seccions**
-(**Disposició: Seccions**): bàners, enllaços ràpids, targetes, imatge i text, crides a l'acció i
-blocs de text, una sota l'altra, a tota l'amplada del web. No cal escriure codi.
+Cada pàgina és una llista de **seccions**: bàners, enllaços ràpids, targetes, imatge i text,
+crides a l'acció, blocs de text, subpàgines…, una sota l'altra, a tota l'amplada del web. No cal
+escriure codi. Les pàgines que abans eren només text s'han convertit en una pàgina amb una secció
+Text.
 
-1. A la llista de pàgines, obriu el menú de la fila › **Seccions**.
-2. Si l'avís diu que la pàgina mostra el seu text, premeu **Fes servir seccions** (el text es
-   conserva).
-3. **Afegeix una secció**, trieu-ne el tipus a la galeria, ompliu el formulari i **Desa**. Amb els
+1. A la llista de pàgines, obriu el menú de la fila › **Contingut** (o la pestanya **Contingut**
+   d'una pàgina).
+2. **Afegeix una secció**, trieu-ne el tipus a la galeria, ompliu el formulari i **Desa**. Amb els
    botons d'idioma de dalt del formulari escriviu els textos de cada idioma; les imatges necessiten
    un **text alternatiu** (què mostra la imatge) si no les marqueu com a **decoratives**.
-4. Canvieu l'ordre arrossegant una secció per la nansa (o enfoqueu la nansa i feu servir les
+3. Canvieu l'ordre arrossegant una secció per la nansa (o enfoqueu la nansa i feu servir les
    fletxes amunt i avall) i premeu **Desa l'ordre**. **Amaga** conserva una secció sense
    mostrar-la; **Duplica** i **Elimina** fan el que diuen.
-5. **Previsualitza** mostra la pàgina tal com és ara. Cada canvi queda a les **Revisions** de la
+4. **Previsualitza** mostra la pàgina tal com és ara. Cada canvi queda a les **Revisions** de la
    pàgina, i restaurar una revisió en recupera les seccions.
 
 #### Més tipus de secció
@@ -387,7 +409,10 @@ blocs de text, una sota l'altra, a tota l'amplada del web. No cal escriure codi.
   fer-hi clic, la imatge s'obre gran. Les imatges del disc públic les veu tothom; les d'una carpeta
   privada, només les persones identificades que poden veure aquella carpeta.
 - **Carrusel**: diapositives amb imatge, títol, text i botó. No es mou sol si no activeu **Gira
-  sola** (llavors els visitants el poden aturar).
+  sola** (llavors els visitants el poden aturar). **Color sobre la imatge** posa una capa sobre
+  les fotos: **Segons el tema** (el que tria el tema del web), **Cap** (les fotos tal com són),
+  fosc, color principal o clar. A tota l’amplada el carrusel ocupa tota la secció, i per això
+  **Fons** només s’ofereix quan l’amplada no és tota l’amplada.
 - **Testimonis** (cites amb foto, nom i càrrec) i **Logotips** (cada logotip necessita el text
   alternatiu, el nom de l'entitat).
 - **Contingut incrustat**: un vídeo, una visita virtual o un mapa d'un altre lloc. Només s'accepten
@@ -620,6 +645,34 @@ Barra lateral › **Tasques** (`/backend/tutorial`), quan el mòdul està activa
 - **Projectes** i **Sol·licituds** (les que arriben del formulari públic; **Acceptar** crea una tasca i
   **Rebutjar** tanca la sol·licitud), amb els permisos.
 - El giny del tauler **Les meves tasques pendents** mostra les teves.
+
+## Usuaris (administradors)
+
+Configuració › Usuaris mostra els comptes. A més d'afegir-los un per un:
+
+- **Importa usuaris** (botó sobre la llista; cal confirmar la contrasenya): baixa la **plantilla**,
+  omple-la amb un full de càlcul i desa-la com a CSV (UTF-8). Només `email` és obligatòria;
+  `groups` admet noms de grup separats per `|`; amb `password` l'usuari pot entrar de seguida (i
+  l'haurà de canviar en el primer accés si `must_change` no és `0`); sense, rep un enllaç
+  d'invitació per correu. **Comprova el fitxer** mostra cada fila com a *Crear*, *Ometre* (el
+  compte ja existeix) o *Error* amb el motiu; no es desa res fins que prems **Crea N compte(s)**.
+  Només pots donar els grups que podries donar a mà.
+- **Accions sobre la selecció:** marca usuaris a la llista i tria **Bloqueja**, **Desbloqueja**,
+  **Desactiva**, **Activa**, **Obliga a canviar la contrasenya**, **Tanca la sessió a tot arreu**,
+  **Torna a enviar la invitació** o **Canvia els grups…** (afegir a un grup o treure'n, després de
+  confirmar la contrasenya). Cada compte es comprova com si ho fessis un per un: el teu compte, els
+  comptes més forts que el teu i l'últim superadministrador actiu queden fora, i el missatge diu
+  quants s'han fet i quins s'han rebutjat i per què.
+
+### Permisos d'un grup
+
+Configuració › Usuaris i accés › **Permisos** mostra els grups d'un en un: tria'l a les pestanyes de
+dalt (o a la llista quan hi ha molts grups). Marca el que pot fer el grup, recurs a recurs (**Tot**,
+o operacions soltes; **Lectura** i **Res** són dreceres), i prem **Desa els permisos de …**.
+Escriu a **Cerca** per trobar un mòdul, un recurs o un permís, i activa **Mostra només els
+concedits** per veure el que el grup ja té. Si canvies de grup amb canvis sense desar, el navegador
+t'ho pregunta abans. **Compara tots els grups** mostra tots els grups un al costat de l'altre,
+només de lectura.
 
 ## Informació del sistema (administradors)
 
